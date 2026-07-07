@@ -102,13 +102,13 @@ export function Nav() {
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.label}
-              href={l.href}
+              to={l.href}
               className="rounded-full px-3.5 py-1.5 text-sm font-medium text-inksoft transition-colors hover:bg-navy/5 hover:text-navy"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href={`mailto:${site.email}`}
@@ -137,14 +137,14 @@ export function Nav() {
       {open && (
         <div className="absolute inset-x-4 top-[68px] rounded-2xl border border-line bg-white p-3 shadow-xl md:hidden">
           {links.map((l) => (
-            <a
+            <Link
               key={l.label}
-              href={l.href}
+              to={l.href}
               onClick={() => setOpen(false)}
               className="block rounded-xl px-4 py-3 text-sm font-medium text-ink hover:bg-paper"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
       )}
